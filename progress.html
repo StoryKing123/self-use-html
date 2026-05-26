@@ -1,0 +1,223 @@
+<style>
+  .ai-sdlc-wrapper {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    background-color: transparent;
+  }
+  .ai-sdlc-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .ai-sdlc-header h3 {
+    margin: 0 0 10px 0;
+    color: #1e293b;
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .ai-sdlc-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+  }
+  .ai-sdlc-track {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin: 0 auto;
+  }
+  /* 背景进度线条 */
+  .ai-sdlc-track::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: 10%;
+    right: 10%;
+    height: 4px;
+    background-color: #e2e8f0;
+    z-index: 1;
+    border-radius: 2px;
+  }
+  /* 已完成部分的进度线条 (到第二个节点) */
+  .ai-sdlc-track::after {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: 10%;
+    width: 20%; /* 指向第二个节点点 */
+    height: 4px;
+    background-color: #3b82f6;
+    z-index: 2;
+    border-radius: 2px;
+  }
+  .ai-sdlc-node {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+  .ai-sdlc-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 4px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #94a3b8;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+  }
+  /* 已完成节点样式 */
+  .ai-sdlc-node.completed .ai-sdlc-circle {
+    background-color: #10b981;
+    border-color: #10b981;
+    color: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+  }
+  /* 进行中节点样式 */
+  .ai-sdlc-node.in-progress .ai-sdlc-circle {
+    border-color: #3b82f6;
+    color: #3b82f6;
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.15);
+  }
+  .ai-sdlc-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .ai-sdlc-node.completed .ai-sdlc-title {
+    color: #10b981;
+  }
+  .ai-sdlc-node.in-progress .ai-sdlc-title {
+    color: #3b82f6;
+  }
+  .ai-sdlc-badge {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .ai-sdlc-node.completed .ai-sdlc-badge {
+    background-color: #d1fae5;
+    color: #047857;
+  }
+  .ai-sdlc-node.in-progress .ai-sdlc-badge {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+  }
+  .ai-sdlc-node.pending .ai-sdlc-badge {
+    background-color: #f1f5f9;
+    color: #64748b;
+  }
+
+  /* 响应式：在窄屏幕上转为垂直布局 */
+  @media (max-width: 768px) {
+    .ai-sdlc-track {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-left: 20px;
+    }
+    .ai-sdlc-track::before {
+      left: 43px; 
+      top: 0;
+      bottom: 0px;
+      right: auto;
+      width: 4px;
+      height: 100%;
+    }
+    .ai-sdlc-track::after {
+      left: 43px;
+      top: 0;
+      width: 4px;
+      height: 25%; /* 进度到第二个节点 */
+    }
+    .ai-sdlc-node {
+      flex-direction: row;
+      width: 100%;
+      margin-bottom: 30px;
+    }
+    .ai-sdlc-node:last-child {
+      margin-bottom: 0;
+    }
+    .ai-sdlc-circle {
+      margin-bottom: 0;
+      margin-right: 20px;
+    }
+    .ai-sdlc-title {
+      text-align: left;
+      margin-bottom: 6px;
+    }
+    .ai-sdlc-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<div class="ai-sdlc-wrapper">
+  <div class="ai-sdlc-header">
+    <h3>SDLC AI 全流程化</h3>
+    <p>当前阶段状态概览</p>
+  </div>
+
+  <div class="ai-sdlc-track">
+    <!-- 阶段 1：需求分析 -->
+    <div class="ai-sdlc-node completed">
+      <div class="ai-sdlc-circle">✓</div>
+      <div class="ai-sdlc-content">
+        <div class="ai-sdlc-title">需求分析</div>
+        <div class="ai-sdlc-badge">已完成</div>
+      </div>
+    </div>
+
+    <!-- 阶段 2：测试用例生成 -->
+    <div class="ai-sdlc-node in-progress">
+      <div class="ai-sdlc-circle">2</div>
+      <div class="ai-sdlc-content">
+        <div class="ai-sdlc-title">测试用例生成</div>
+        <div class="ai-sdlc-badge">正在研究中</div>
+      </div>
+    </div>
+
+    <!-- 阶段 3：代码编写 -->
+    <div class="ai-sdlc-node pending">
+      <div class="ai-sdlc-circle">3</div>
+      <div class="ai-sdlc-content">
+        <div class="ai-sdlc-title">代码编写</div>
+        <div class="ai-sdlc-badge">待开始</div>
+      </div>
+    </div>
+
+    <!-- 阶段 4：自动测试 -->
+    <div class="ai-sdlc-node pending">
+      <div class="ai-sdlc-circle">4</div>
+      <div class="ai-sdlc-content">
+        <div class="ai-sdlc-title">自动测试</div>
+        <div class="ai-sdlc-badge">待开始</div>
+      </div>
+    </div>
+
+    <!-- 阶段 5：持续集成及部署 -->
+    <div class="ai-sdlc-node pending">
+      <div class="ai-sdlc-circle">5</div>
+      <div class="ai-sdlc-content">
+        <div class="ai-sdlc-title">持续集成及部署</div>
+        <div class="ai-sdlc-badge">待开始</div>
+      </div>
+    </div>
+  </div>
+</div>
